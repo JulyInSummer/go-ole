@@ -19,7 +19,7 @@ func getIDsOfName(disp *IDispatch, names []string) (dispid []int32, err error) {
 	}
 	dispid = make([]int32, len(names))
 	namelen := uint32(len(names))
-	hr, _, _ := syscall.Syscall6(
+	hr, _, _ := syscall.SyscallN(
 		disp.VTable().GetIDsOfNames,
 		6,
 		uintptr(unsafe.Pointer(disp)),

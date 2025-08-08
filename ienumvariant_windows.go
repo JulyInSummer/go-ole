@@ -48,7 +48,7 @@ func (enum *IEnumVARIANT) Skip(celt uint) (err error) {
 }
 
 func (enum *IEnumVARIANT) Next(celt uint) (array VARIANT, length uint, err error) {
-	hr, _, _ := syscall.Syscall6(
+	hr, _, _ := syscall.SyscallN(
 		enum.VTable().Next,
 		4,
 		uintptr(unsafe.Pointer(enum)),
