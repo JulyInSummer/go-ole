@@ -35,7 +35,7 @@ func getIDsOfName(disp *IDispatch, names []string) (dispid []int32, err error) {
 }
 
 func getTypeInfoCount(disp *IDispatch) (c uint32, err error) {
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		disp.VTable().GetTypeInfoCount,
 		2,
 		uintptr(unsafe.Pointer(disp)),
@@ -48,7 +48,7 @@ func getTypeInfoCount(disp *IDispatch) (c uint32, err error) {
 }
 
 func getTypeInfo(disp *IDispatch) (tinfo *ITypeInfo, err error) {
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		disp.VTable().GetTypeInfo,
 		3,
 		uintptr(unsafe.Pointer(disp)),

@@ -1,3 +1,4 @@
+//go:build windows
 // +build windows
 
 package ole
@@ -12,7 +13,7 @@ func reflectQueryInterface(self interface{}, method uintptr, interfaceID *GUID, 
 	selfValue := reflect.ValueOf(self).Elem()
 	objValue := reflect.ValueOf(obj).Elem()
 
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		method,
 		3,
 		selfValue.UnsafeAddr(),
@@ -25,7 +26,7 @@ func reflectQueryInterface(self interface{}, method uintptr, interfaceID *GUID, 
 }
 
 func queryInterface(unk *IUnknown, iid *GUID) (disp *IDispatch, err error) {
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		unk.VTable().QueryInterface,
 		3,
 		uintptr(unsafe.Pointer(unk)),
@@ -38,7 +39,7 @@ func queryInterface(unk *IUnknown, iid *GUID) (disp *IDispatch, err error) {
 }
 
 func addRef(unk *IUnknown) int32 {
-	ret, _, _ := syscall.Syscall(
+	ret, _, _ := syscall.SyscallN(
 		unk.VTable().AddRef,
 		1,
 		uintptr(unsafe.Pointer(unk)),
@@ -48,7 +49,7 @@ func addRef(unk *IUnknown) int32 {
 }
 
 func release(unk *IUnknown) int32 {
-	ret, _, _ := syscall.Syscall(
+	ret, _, _ := syscall.SyscallN(
 		unk.VTable().Release,
 		1,
 		uintptr(unsafe.Pointer(unk)),

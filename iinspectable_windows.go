@@ -1,3 +1,4 @@
+//go:build windows
 // +build windows
 
 package ole
@@ -13,7 +14,7 @@ import (
 func (v *IInspectable) GetIids() (iids []*GUID, err error) {
 	var count uint32
 	var array uintptr
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		v.VTable().GetIIds,
 		3,
 		uintptr(unsafe.Pointer(v)),
@@ -43,7 +44,7 @@ func (v *IInspectable) GetIids() (iids []*GUID, err error) {
 
 func (v *IInspectable) GetRuntimeClassName() (s string, err error) {
 	var hstring HString
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		v.VTable().GetRuntimeClassName,
 		2,
 		uintptr(unsafe.Pointer(v)),
@@ -59,7 +60,7 @@ func (v *IInspectable) GetRuntimeClassName() (s string, err error) {
 }
 
 func (v *IInspectable) GetTrustLevel() (level uint32, err error) {
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		v.VTable().GetTrustLevel,
 		2,
 		uintptr(unsafe.Pointer(v)),

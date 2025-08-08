@@ -1,3 +1,4 @@
+//go:build windows
 // +build windows
 
 package ole
@@ -13,7 +14,7 @@ func (v *IConnectionPoint) GetConnectionInterface(piid **GUID) int32 {
 }
 
 func (v *IConnectionPoint) Advise(unknown *IUnknown) (cookie uint32, err error) {
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		v.VTable().Advise,
 		3,
 		uintptr(unsafe.Pointer(v)),
@@ -26,7 +27,7 @@ func (v *IConnectionPoint) Advise(unknown *IUnknown) (cookie uint32, err error) 
 }
 
 func (v *IConnectionPoint) Unadvise(cookie uint32) (err error) {
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		v.VTable().Unadvise,
 		2,
 		uintptr(unsafe.Pointer(v)),
