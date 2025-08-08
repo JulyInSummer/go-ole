@@ -182,7 +182,7 @@ func invoke(disp *IDispatch, dispid int32, dispatch int16, params ...interface{}
 	result = new(VARIANT)
 	var excepInfo EXCEPINFO
 	VariantInit(result)
-	hr, _, _ := syscall.Syscall9(
+	hr, _, _ := syscall.SyscallN(
 		disp.VTable().Invoke,
 		9,
 		uintptr(unsafe.Pointer(disp)),
