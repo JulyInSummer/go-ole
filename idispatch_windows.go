@@ -19,7 +19,7 @@ func getIDsOfName(disp *IDispatch, names []string) (dispid []int32, err error) {
 	}
 	dispid = make([]int32, len(names))
 	namelen := uint32(len(names))
-	hr, _, _ := syscall.Syscall6(
+	hr, _, _ := syscall.SyscallN(
 		disp.VTable().GetIDsOfNames,
 		6,
 		uintptr(unsafe.Pointer(disp)),
@@ -35,7 +35,7 @@ func getIDsOfName(disp *IDispatch, names []string) (dispid []int32, err error) {
 }
 
 func getTypeInfoCount(disp *IDispatch) (c uint32, err error) {
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		disp.VTable().GetTypeInfoCount,
 		2,
 		uintptr(unsafe.Pointer(disp)),
@@ -48,7 +48,7 @@ func getTypeInfoCount(disp *IDispatch) (c uint32, err error) {
 }
 
 func getTypeInfo(disp *IDispatch) (tinfo *ITypeInfo, err error) {
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		disp.VTable().GetTypeInfo,
 		3,
 		uintptr(unsafe.Pointer(disp)),
@@ -182,7 +182,7 @@ func invoke(disp *IDispatch, dispid int32, dispatch int16, params ...interface{}
 	result = new(VARIANT)
 	var excepInfo EXCEPINFO
 	VariantInit(result)
-	hr, _, _ := syscall.Syscall9(
+	hr, _, _ := syscall.SyscallN(
 		disp.VTable().Invoke,
 		9,
 		uintptr(unsafe.Pointer(disp)),

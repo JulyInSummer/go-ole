@@ -1,3 +1,4 @@
+//go:build windows
 // +build windows
 
 package ole
@@ -8,7 +9,7 @@ import (
 )
 
 func (enum *IEnumVARIANT) Clone() (cloned *IEnumVARIANT, err error) {
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		enum.VTable().Clone,
 		2,
 		uintptr(unsafe.Pointer(enum)),
@@ -21,7 +22,7 @@ func (enum *IEnumVARIANT) Clone() (cloned *IEnumVARIANT, err error) {
 }
 
 func (enum *IEnumVARIANT) Reset() (err error) {
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		enum.VTable().Reset,
 		1,
 		uintptr(unsafe.Pointer(enum)),
@@ -34,7 +35,7 @@ func (enum *IEnumVARIANT) Reset() (err error) {
 }
 
 func (enum *IEnumVARIANT) Skip(celt uint) (err error) {
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		enum.VTable().Skip,
 		2,
 		uintptr(unsafe.Pointer(enum)),
@@ -47,7 +48,7 @@ func (enum *IEnumVARIANT) Skip(celt uint) (err error) {
 }
 
 func (enum *IEnumVARIANT) Next(celt uint) (array VARIANT, length uint, err error) {
-	hr, _, _ := syscall.Syscall6(
+	hr, _, _ := syscall.SyscallN(
 		enum.VTable().Next,
 		4,
 		uintptr(unsafe.Pointer(enum)),

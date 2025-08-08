@@ -1,3 +1,4 @@
+//go:build windows
 // +build windows
 
 package ole
@@ -8,7 +9,7 @@ import (
 )
 
 func (v *ITypeInfo) GetTypeAttr() (tattr *TYPEATTR, err error) {
-	hr, _, _ := syscall.Syscall(
+	hr, _, _ := syscall.SyscallN(
 		uintptr(v.VTable().GetTypeAttr),
 		2,
 		uintptr(unsafe.Pointer(v)),

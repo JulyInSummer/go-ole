@@ -1,6 +1,8 @@
 package ole
 
-import "unsafe"
+import (
+	"unsafe"
+)
 
 type IDispatch struct {
 	IUnknown
